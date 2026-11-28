@@ -54,6 +54,20 @@ lib.mkModule args "ioga.base" {
       ];
       time.timeZone = lib.mkDefault "America/Denver";
 
+      services.earlyoom = {
+        enable = true;
+        freeMemThreshold = 5; # Trigger SIGTERM at 95% RAM used
+        freeMemKillThreshold = 2; # Trigger SIGKILL at 98% RAM used
+        enableNotifications = true;
+
+        extraArgs = [
+          "--avoid"
+          "^(Hyprland|systemd|sshd|pipewire|mako)$"
+          "--prefer"
+          "^(Web Content|Isolated Web Co|cc1plus|rustc|cargo|ld|odin)$"
+        ];
+      };
+
       console.useXkbConfig = true;
       services.xserver.xkb = {
         layout = "us";

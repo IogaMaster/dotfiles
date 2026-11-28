@@ -13,6 +13,9 @@ lib.mkModule args "ioga.apps.steam" {
           enable = true;
           remotePlay.openFirewall = true;
           gamescopeSession.enable = true;
+          extraCompatPackages = with pkgs; [
+            steamtinkerlaunch
+          ];
         };
         gamemode.enable = true;
       };
@@ -22,9 +25,6 @@ lib.mkModule args "ioga.apps.steam" {
           pkgs.mangohud
           pkgs.protonup-ng
         ];
-        sessionVariables = {
-          STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/${config.user.name}/.steam/root/compatibilitytools.d";
-        };
       };
       home.persist.directories = [
         ".local/share/Steam"
