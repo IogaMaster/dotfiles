@@ -68,6 +68,67 @@ lib.mkModule args "ioga.base" {
         ];
       };
 
+      networking.extraHosts = ''
+        # --- OpenAI / ChatGPT (IPv6) ---
+        ::1 chatgpt.com
+        ::1 www.chatgpt.com
+        ::1 openai.com
+        ::1 www.openai.com
+        ::1 api.openai.com
+        ::1 chat.openai.com
+        ::1 platform.openai.com
+
+        # --- Google Gemini / Bard (IPv6) ---
+        ::1 gemini.google.com
+        ::1 bard.google.com
+        ::1 ai.google.com
+        ::1 makersuite.google.com
+
+        # --- Anthropic Claude (IPv6) ---
+        ::1 anthropic.com
+        ::1 www.anthropic.com
+        ::1 claude.ai
+        ::1 www.claude.ai
+        ::1 api.anthropic.com
+
+        # --- Perplexity (IPv6) ---
+        ::1 perplexity.ai
+        ::1 www.perplexity.ai
+        ::1 labs.perplexity.ai
+        ::1 api.perplexity.ai
+
+        # --- Meta AI (IPv6) ---
+        ::1 meta.ai
+        ::1 www.meta.ai
+        ::1 ai.facebook.com
+
+        # --- Mistral (IPv6) ---
+        ::1 mistral.ai
+        ::1 www.mistral.ai
+        ::1 api.mistral.ai
+
+        # --- xAI / Grok (IPv6) ---
+        ::1 x.ai
+        ::1 www.x.ai
+        ::1 grok.x.ai
+        ::1 api.x.ai
+
+        # --- Cohere (IPv6) ---
+        ::1 cohere.com
+        ::1 www.cohere.com
+        ::1 api.cohere.ai
+
+        # --- HuggingFace Chat (IPv6) ---
+        ::1 huggingface.co
+        ::1 www.huggingface.co
+        ::1 api-inference.huggingface.co
+
+        # --- IBM Watson (IPv6) ---
+        ::1 ibm.com
+        ::1 cloud.ibm.com
+        ::1 watson.ibm.com
+      '';
+
       console.useXkbConfig = true;
       services.xserver.xkb = {
         layout = "us";

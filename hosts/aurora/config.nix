@@ -42,7 +42,18 @@ in
 
     ocl-icd
     rocmPackages.clr.icd
+    blender
   ];
+  virtualisation = {
+    containers.enable = true;
+    podman = {
+      enable = true;
+      # Optional: alias `docker` to `podman`
+      dockerCompat = true;
+      # Required if containers need DNS resolution between each other
+      defaultNetwork.settings.dns_enabled = true;
+    };
+  };
 
   ioga = {
     services.llms.enable = true;
