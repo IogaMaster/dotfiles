@@ -78,11 +78,11 @@ lib.mkModule args "ioga.base" {
         ::1 chat.openai.com
         ::1 platform.openai.com
 
-        # --- Google Gemini / Bard (IPv6) ---
-        ::1 gemini.google.com
-        ::1 bard.google.com
-        ::1 ai.google.com
-        ::1 makersuite.google.com
+        # # --- Google Gemini / Bard (IPv6) ---
+        # ::1 gemini.google.com
+        # ::1 bard.google.com
+        # ::1 ai.google.com
+        # ::1 makersuite.google.com
 
         # --- Anthropic Claude (IPv6) ---
         ::1 anthropic.com

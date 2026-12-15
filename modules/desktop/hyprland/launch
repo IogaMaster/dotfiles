@@ -2,6 +2,7 @@
 
 set -euxo pipefail
 
-awww-daemon & 
+awww-daemon &
 mako &
-waybar 
+waybar &
+hypridle

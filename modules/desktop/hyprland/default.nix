@@ -34,6 +34,7 @@ lib.mkModule args "ioga.desktop.hyprland" {
         imagemagick
         killall
         wl-clipboard
+        hypridle
 
         (writeShellScriptBin "screenshot" ''
           killall wayfreeze
@@ -61,6 +62,7 @@ lib.mkModule args "ioga.desktop.hyprland" {
       home.configFiles = {
         "hypr/launch".source = ./launch;
         "hypr/hyprland.conf".source = ./hyprland.conf;
+        "hypr/hypridle.conf".source = ./hypridle.conf;
         "hypr/colors.conf" = {
           text = ''
             general {

@@ -12,14 +12,14 @@ lib.mkModule args "ioga.hardware.amd" {
       boot = {
         initrd.kernelModules = [ "amdgpu" ];
         kernelParams = [
+          "amdgpu.ppfeaturemask=0xffffffff"
+          "amdgpu.gfxoff=0"
           "amdgpu.gpu_recovery=1"
           "amdgpu.lockup_timeout=10000"
           "amdgpu.reset_method=1"
           "amdgpu.aspm=0"
-          "pcie_aspm=off"
-          "mce=off"
-          # Fix for CachyOS / RX 5700 XT stability:
           "amdgpu.runpm=0"
+          "pcie_aspm=off"
           "processor.max_cstate=1"
         ];
       };
@@ -53,14 +53,11 @@ lib.mkModule args "ioga.hardware.amd" {
           enable = true;
           enable32Bit = true;
           extraPackages = with pkgs; [
-            # Stripped duplicate mesa.drivers
-            mesa
             rocmPackages.clr.icd
             libva-vdpau-driver
             libvdpau-va-gl
           ];
           extraPackages32 = with pkgs.pkgsi686Linux; [
-            mesa
             libva-vdpau-driver
             libvdpau-va-gl
           ];
