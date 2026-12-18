@@ -10,7 +10,7 @@
     with lib.types;
     {
       enable = mkBoolOpt' true; # enable by default
-      scheme = mkOpt' str "kanagawa";
+      scheme = mkOpt' str "catppuccin-mocha";
     };
   config = _: { };
 })

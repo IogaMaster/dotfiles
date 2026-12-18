@@ -35,6 +35,8 @@ lib.mkModule args "ioga.desktop.hyprland" {
         killall
         wl-clipboard
         hypridle
+        woomer
+        jq
 
         (writeShellScriptBin "screenshot" ''
           killall wayfreeze
