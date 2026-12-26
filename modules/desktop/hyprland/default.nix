@@ -63,14 +63,21 @@ lib.mkModule args "ioga.desktop.hyprland" {
 
       home.configFiles = {
         "hypr/launch".source = ./launch;
-        "hypr/hyprland.conf".source = ./hyprland.conf;
+        "hypr/hyprland.lua".source = ./hyprland.lua;
         "hypr/hypridle.conf".source = ./hypridle.conf;
-        "hypr/colors.conf" = {
+        "hypr/colors.lua" = {
           text = ''
-            general {
-              col.active_border = 0xff${colors.base0C} 0xff${colors.base0D} 270deg
-              col.inactive_border = 0xff${colors.base00}
-            }
+            hl.config({
+              general = {
+                col = {
+                  active_border = {
+                    colors = { "rgb(${colors.base0C})", "rgb(${colors.base0D})" },
+                    angle = 270,
+                  },
+                  inactive_border = "rgb(${colors.base00})",
+                },
+              },
+            })
           '';
         };
       };

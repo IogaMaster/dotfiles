@@ -18,6 +18,15 @@ lib.mkModule args "ioga.apps.tools.git" {
         commitizen
       ];
 
+      nixpkgs.overlays = [
+        (final: prev: {
+          commitizen = prev.commitizen.overridePythonAttrs (old: {
+            pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "deprecated" ];
+            doCheck = false;
+          });
+        })
+      ];
+
       environment.shellAliases = {
         # Git aliases
         ga = "git add .";

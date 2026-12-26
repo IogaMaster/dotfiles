@@ -11,6 +11,11 @@ lib.mkModule args "ioga.apps.steam" {
       programs = {
         steam = {
           enable = true;
+          package = pkgs.steam.override {
+            extraEnv = {
+              RADV_DEBUG = "nocompute";
+            };
+          };
           remotePlay.openFirewall = true;
           gamescopeSession.enable = true;
           extraCompatPackages = with pkgs; [
@@ -21,7 +26,6 @@ lib.mkModule args "ioga.apps.steam" {
       };
       environment = {
         systemPackages = [
-          pkgs.steam
           pkgs.mangohud
           pkgs.protonup-ng
         ];

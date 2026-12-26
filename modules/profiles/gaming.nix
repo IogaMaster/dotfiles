@@ -31,15 +31,6 @@ lib.mkModule args "ioga.profiles.gaming" {
         enableRenice = false;
       };
 
-      services.scx = {
-        enable = true;
-        scheduler = "scx_lavd";
-        extraArgs = [
-          "--performance"
-          "--no-core-compaction"
-        ];
-      };
-
       security.pam.loginLimits = [
         {
           domain = "*";

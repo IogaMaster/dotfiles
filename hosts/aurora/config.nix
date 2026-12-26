@@ -32,13 +32,19 @@ in
     };
   };
 
+  boot.kernel.sysctl."kernel.sysrq" = 1;
+
+  services.journald.settings.Journal = {
+    SyncIntervalSec = "1s";
+    RateLimitBurst = 0;
+  };
+
   impermanence.enable = true;
 
   services.tailscale.enable = true;
   environment.systemPackages = with pkgs; [
     tailscale
     vintagestory
-    anki
 
     ocl-icd
     rocmPackages.clr.icd
@@ -56,6 +62,7 @@ in
   };
 
   ioga = {
+    apps.musicbot.enable = true;
     services.llms.enable = true;
     apps.recording.enable = true;
     apps.obsidian.enable = true;

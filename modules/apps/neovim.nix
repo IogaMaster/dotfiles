@@ -14,7 +14,7 @@ lib.mkModule args "ioga.apps.neovim" {
         inputs.neovim.overlays.default
       ];
       environment.systemPackages = with pkgs; [
-        neovim
+        inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.neovim
 
         pkgs.lazygit
         pkgs.ripgrep

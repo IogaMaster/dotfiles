@@ -12,11 +12,11 @@ lib.mkModule args "ioga.hardware.amd" {
       boot = {
         initrd.kernelModules = [ "amdgpu" ];
         kernelParams = [
-          "amdgpu.ppfeaturemask=0xffffffff"
+          "amdgpu.ppfeaturemask=0xfffd7fff"
           "amdgpu.gfxoff=0"
           "amdgpu.gpu_recovery=1"
           "amdgpu.lockup_timeout=10000"
-          "amdgpu.reset_method=1"
+          "amdgpu.noretry=0"
           "amdgpu.aspm=0"
           "amdgpu.runpm=0"
           "pcie_aspm=off"
@@ -36,15 +36,8 @@ lib.mkModule args "ioga.hardware.amd" {
         nvtopPackages.amd
       ];
 
-      # Fixed LACT systemd activation for NixOS
-      systemd.services.lactd = {
-        description = "AMDGPU Control Daemon";
-        after = [ "multi-user.target" ];
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          ExecStart = "${pkgs.lact}/bin/lact daemon";
-        };
-      };
+      # NixOS 26.11 has native LACT service support (replaces custom systemd.services.lactd)
+      services.lact.enable = true;
 
       services.xserver.videoDrivers = [ "amdgpu" ];
 
