@@ -11,6 +11,20 @@ lib.mkModule args "ioga.desktop.hyprland" {
   config =
     { cfg }:
     {
+
+      nixpkgs.overlays = [
+        (final: prev: {
+          aquamarine = prev.aquamarine.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [
+              (final.fetchpatch {
+                url = "https://github.com/hyprwm/aquamarine/pull/520.patch";
+                hash = "sha256-ECbn+mBIm1baPeWcWYqeC/pECOVZRjJlyLYPCHkKEqw=";
+              })
+            ];
+          });
+        })
+      ];
+
       programs.hyprland.enable = true;
       programs.hyprland.withUWSM = true;
       programs.hyprland.xwayland.enable = true;
